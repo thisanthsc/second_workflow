@@ -1,0 +1,55 @@
+name: second-workflow
+
+on: 
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Application
+        run: echo "Building Application"
+
+  code_scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Scan code
+        run: echo "Scanning code"
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run tests
+        run: echo "running tests"   
+
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: package Application
+        run: echo "package Application"
+
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Application
+        run: echo "Deploy Application"
+      
+      
+  
+
+    
